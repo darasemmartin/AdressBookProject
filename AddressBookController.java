@@ -205,7 +205,15 @@ public class AddressBookController {
             showError("Find error: " + e.getMessage());
         }
     }
+// SORT BUTTON
+@FXML
+void handleSort() {
 
+    personList.sort((p1, p2) ->
+        p1.getLastName().compareToIgnoreCase(p2.getLastName()));
+
+    tableView.refresh();
+}
     // CLEAR BUTTON
     @FXML
     void handleClear() {
